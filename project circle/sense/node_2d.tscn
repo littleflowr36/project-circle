@@ -12,12 +12,25 @@ gradient = SubResource("Gradient_y32ns")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5k7d7"]
 size = Vector2(64.000015, 64.435394)
 
+[sub_resource type="Gradient" id="Gradient_d7q3v"]
+offsets = PackedFloat32Array(0, 0.9831731)
+colors = PackedColorArray(0, 0.44313726, 0.7607843, 0.8392157, 1, 1, 1, 0)
+metadata/_snap_count = 2
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fpe1o"]
+gradient = SubResource("Gradient_d7q3v")
+width = 258
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fpe1o"]
+size = Vector2(57.33197, 1.0042353)
+
 [node name="Node2D" type="Node2D" unique_id=337434908]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2060189683]
-position = Vector2(216, 114.375)
+position = Vector2(915, 977)
 scale = Vector2(7.75, 0.57421875)
 texture = SubResource("GradientTexture2D_fpe1o")
+metadata/_edit_lock_ = true
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=411086041]
 
@@ -25,4 +38,35 @@ texture = SubResource("GradientTexture2D_fpe1o")
 position = Vector2(0, 0.2)
 shape = SubResource("RectangleShape2D_5k7d7")
 
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=594775686]
+position = Vector2(973, 919.00006)
+scale = Vector2(1.0524858, -1.1575456)
+texture = SubResource("GradientTexture2D_fpe1o")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D2" unique_id=298113397]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D2/StaticBody2D" unique_id=156358447]
+position = Vector2(0, 0.2)
+shape = SubResource("RectangleShape2D_5k7d7")
+
 [node name="Sylvia" parent="." unique_id=1091819577 instance=ExtResource("1_d7q3v")]
+position = Vector2(792, 855)
+
+[node name="Crossplatform" type="Sprite2D" parent="." unique_id=728909420]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(856, 832.00006)
+rotation = 1.5707964
+scale = Vector2(0.042478703, 70.700676)
+texture = SubResource("GradientTexture1D_fpe1o")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Crossplatform" unique_id=358729413]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crossplatform/StaticBody2D" unique_id=1522583918]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(-99.291016, -0.0019073486)
+scale = Vector2(1, 0.99999976)
+shape = SubResource("RectangleShape2D_fpe1o")

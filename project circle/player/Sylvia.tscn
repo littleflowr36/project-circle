@@ -1,30 +1,76 @@
 [gd_scene format=3 uid="uid://cv5lp50jha6vk"]
 
 [ext_resource type="Script" uid="uid://k001hj4g4d2g" path="res://player/edit scripts/Sylvia.gd" id="1_yws2h"]
-[ext_resource type="Script" uid="uid://dp8eti8o33m4y" path="res://player/edit scripts/idle.gd" id="2_t5yhl"]
-[ext_resource type="Script" uid="uid://br4ell6i70kg5" path="res://player/edit scripts/run.gd" id="3_t5yhl"]
+[ext_resource type="Script" uid="uid://br4ell6i70kg5" path="res://player/edit scripts/idle.gd" id="3_aoorh"]
+[ext_resource type="Script" uid="uid://dgbnh30at7ycf" path="res://player/edit scripts/run.gd" id="3_t5yhl"]
+[ext_resource type="Script" uid="uid://c110i6rne00x6" path="res://player/edit scripts/jump.gd" id="4_aoorh"]
+[ext_resource type="Script" uid="uid://dijo2pmd77s6g" path="res://player/edit scripts/fall.gd" id="5_yqb34"]
+[ext_resource type="Script" uid="uid://1bbprav75mku" path="res://player/edit scripts/crouch.gd" id="6_yb2dk"]
+[ext_resource type="Script" uid="uid://cjmcnii5s5xb3" path="res://player/edit scripts/slink.gd" id="7_crsu5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fpe1o"]
 size = Vector2(18, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crsu5"]
+size = Vector2(18, 20)
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_5k7d7"]
 
 [node name="Sylvia" type="Node2D" unique_id=1091819577]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1158094309]
+collision_layer = 0
+collision_mask = 3
 script = ExtResource("1_yws2h")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=848558365]
+[node name="Collisionstand" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1833041883]
+position = Vector2(0, -24)
 shape = SubResource("RectangleShape2D_fpe1o")
 
+[node name="Collisioncrouch" type="CollisionShape2D" parent="CharacterBody2D" unique_id=848558365]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_crsu5")
+debug_color = Color(0.7563231, 0.45447958, 0.07514072, 0.41960785)
+
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1249259151]
-scale = Vector2(18, 48)
+position = Vector2(0, -24.5)
+scale = Vector2(18, 49)
 texture = SubResource("PlaceholderTexture2D_5k7d7")
 
 [node name="Machine_variables" type="Node" parent="CharacterBody2D" unique_id=1309583174]
 
-[node name="Idle" type="Node" parent="CharacterBody2D/Machine_variables" unique_id=1996539569]
-script = ExtResource("2_t5yhl")
-
 [node name="Run" type="Node" parent="CharacterBody2D/Machine_variables" unique_id=586071039]
+unique_name_in_owner = true
 script = ExtResource("3_t5yhl")
+
+[node name="Idle" type="Node" parent="CharacterBody2D/Machine_variables" unique_id=537336842]
+unique_name_in_owner = true
+script = ExtResource("3_aoorh")
+
+[node name="Jump" type="Node" parent="CharacterBody2D/Machine_variables" unique_id=1108628570]
+unique_name_in_owner = true
+script = ExtResource("4_aoorh")
+
+[node name="Fall" type="Node" parent="CharacterBody2D/Machine_variables" unique_id=450305555]
+unique_name_in_owner = true
+script = ExtResource("5_yqb34")
+
+[node name="Crouch" type="Node" parent="CharacterBody2D/Machine_variables" unique_id=774061585]
+unique_name_in_owner = true
+script = ExtResource("6_yb2dk")
+
+[node name="Slink" type="Node" parent="CharacterBody2D/Machine_variables" unique_id=608120904]
+unique_name_in_owner = true
+script = ExtResource("7_crsu5")
+
+[node name="Label" type="Label" parent="CharacterBody2D" unique_id=1131376339]
+offset_left = -20.0
+offset_top = -73.0
+offset_right = 21.0
+offset_bottom = -50.0
+text = "label"
+metadata/_edit_use_anchors_ = true
+
+[node name="PlatformRaycast" type="RayCast2D" parent="CharacterBody2D" unique_id=652319207]
+target_position = Vector2(0, 4)
+collision_mask = 2
