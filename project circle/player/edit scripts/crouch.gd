@@ -19,8 +19,8 @@ func exit() ->void:
 
 func handle_input(event:InputEvent)->Playerstate:
 	if event.is_action_pressed("jump"):
-		if player.platform_raycast.is_colliding()==true:
-			player.global_position.y += 10
+		if  player.platform_raycat.is_colliding():
+			player.global_position.y += 4
 			return fall
 		return jump
 	#if event.is_action_pressed("down"):

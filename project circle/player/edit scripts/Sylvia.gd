@@ -4,8 +4,7 @@ class_name Player extends CharacterBody2D
 @onready var collisionstand: CollisionShape2D = $Collisionstand
 @onready var collisioncrouch: CollisionShape2D = $Collisioncrouch
 @onready var sprite_2d: Sprite2D = $Sprite2D
-@onready var platform_raycast: RayCast2D = $PlatformRaycast
-
+@onready var platform_raycat: ShapeCast2D = $PlatformRaycat
 #endregion
 
 #region ///machine variables

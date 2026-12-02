@@ -22,7 +22,7 @@ gradient = SubResource("Gradient_d7q3v")
 width = 258
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fpe1o"]
-size = Vector2(57.33197, 1.0042353)
+size = Vector2(245.66208, 1.0042353)
 
 [node name="Node2D" type="Node2D" unique_id=337434908]
 
@@ -55,9 +55,9 @@ position = Vector2(792, 855)
 [node name="Crossplatform" type="Sprite2D" parent="." unique_id=728909420]
 light_mask = 2
 visibility_layer = 2
-position = Vector2(856, 832.00006)
+position = Vector2(856, 844.26056)
 rotation = 1.5707964
-scale = Vector2(0.042478703, 70.700676)
+scale = Vector2(0.13752142, 70.700676)
 texture = SubResource("GradientTexture1D_fpe1o")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Crossplatform" unique_id=358729413]
@@ -66,7 +66,9 @@ collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Crossplatform/StaticBody2D" unique_id=1522583918]
 light_mask = 2
-visibility_layer = 2
-position = Vector2(-99.291016, -0.0019073486)
+visibility_layer = 0
+position = Vector2(-5.126953, -0.0019073486)
 scale = Vector2(1, 0.99999976)
 shape = SubResource("RectangleShape2D_fpe1o")
+one_way_collision = true
+one_way_collision_direction = Vector2(1, 0)

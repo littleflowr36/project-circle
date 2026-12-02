@@ -13,7 +13,7 @@ func _init() -> void:
 	#加入其他实例状态的影响
 
 func enter() ->void:
-	if  player.previous_state==jump:
+	if  player.previous_state==run:
 		coyote_timer=0
 	else :
 		coyote_timer=coyote_time
@@ -37,7 +37,8 @@ func handle_input(_event:InputEvent)->Playerstate:
 
 
 func process(_delta: float) -> Playerstate:
-	coyote_timer=-_delta
+	if coyote_timer > 0.0:
+		coyote_timer = max(coyote_timer-_delta,0,0)
 	if buffer_timer > 0:
 		buffer_timer -= _delta
 	return next_state

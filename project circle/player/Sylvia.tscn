@@ -16,6 +16,9 @@ size = Vector2(18, 20)
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_5k7d7"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_48gl7"]
+size = Vector2(16, 3)
+
 [node name="Sylvia" type="Node2D" unique_id=1091819577]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1158094309]
@@ -36,6 +39,7 @@ debug_color = Color(0.7563231, 0.45447958, 0.07514072, 0.41960785)
 position = Vector2(0, -24.5)
 scale = Vector2(18, 49)
 texture = SubResource("PlaceholderTexture2D_5k7d7")
+metadata/_edit_lock_ = true
 
 [node name="Machine_variables" type="Node" parent="CharacterBody2D" unique_id=1309583174]
 
@@ -71,6 +75,10 @@ offset_bottom = -50.0
 text = "label"
 metadata/_edit_use_anchors_ = true
 
-[node name="PlatformRaycast" type="RayCast2D" parent="CharacterBody2D" unique_id=652319207]
-target_position = Vector2(0, 4)
+[node name="PlatformRaycat" type="ShapeCast2D" parent="CharacterBody2D" unique_id=422104360]
+position = Vector2(0, -2)
+rotation = 3.1415927
+shape = SubResource("RectangleShape2D_48gl7")
+target_position = Vector2(0, -6)
+max_results = 12
 collision_mask = 2
